@@ -1,0 +1,571 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Happy Birthday - Wishes & Celebration 🎉</title>
+    <link rel="stylesheet" href="styles.css">
+    <!-- GSAP Animation Library -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
+</head>
+<body>
+    <!-- ============================================
+         LOADING SCREEN
+         ============================================ -->
+    <div id="loadingScreen" class="loading-screen">
+        <div class="loading-container">
+            <div class="animated-logo">💝</div>
+            <h2>preparing something magical...</h2>
+            <div class="loading-bar">
+                <div class="loading-progress" id="loadingProgress"></div>
+            </div>
+            <p class="loading-text" id="loadingText">0%</p>
+        </div>
+    </div>
+
+    <!-- ============================================
+         CURSOR TRAIL CONTAINER
+         ============================================ -->
+    <div id="cursorTrail"></div>
+
+    <!-- ============================================
+         MUSIC PLAYER WIDGET
+         ============================================ -->
+    <div class="music-player">
+        <div class="player-content">
+            <div class="equalizer">
+                <div class="bar"></div>
+                <div class="bar"></div>
+                <div class="bar"></div>
+                <div class="bar"></div>
+                <div class="bar"></div>
+            </div>
+            <div class="now-playing">
+                <p class="track-title">🎵 Now Playing</p>
+                <p class="track-name">Your Special Song</p>
+            </div>
+            <button class="music-toggle" id="musicToggle">
+                <span class="volume-icon">🔊</span>
+            </button>
+        </div>
+    </div>
+
+    <!-- ============================================
+         THEME TOGGLE
+         ============================================ -->
+    <div class="theme-toggle" id="themeToggle">
+        <span class="toggle-icon">🌙</span>
+    </div>
+
+    <!-- ============================================
+         HERO SECTION - THE MAIN ENTRANCE
+         ============================================ -->
+    <section class="hero" id="hero">
+        <canvas id="particleCanvas"></canvas>
+        
+        <!-- Animated background gradient -->
+        <div class="gradient-background">
+            <div class="gradient-orb orb-1"></div>
+            <div class="gradient-orb orb-2"></div>
+            <div class="gradient-orb orb-3"></div>
+        </div>
+
+        <!-- Floating elements -->
+        <div class="floating-elements">
+            <div class="float-heart">💗</div>
+            <div class="float-star">⭐</div>
+            <div class="float-butterfly">🦋</div>
+            <div class="float-sparkle">✨</div>
+            <div class="float-heart2">💕</div>
+            <div class="float-star2">⭐</div>
+        </div>
+
+        <div class="hero-content">
+            <!-- Hero Image -->
+            <div class="hero-image" style="margin-bottom: 30px;">
+                <img src="./20251207_134637.jpg" alt="Birthday celebration" style="width: 300px; height: 300px; border-radius: 20px; box-shadow: 0 10px 40px rgba(0,0,0,0.3); object-fit: cover;">
+            </div>
+            
+            <!-- Main glowing text -->
+            <div class="glowing-text-container">
+                <h1 class="glowing-text" id="mainTitle">Happy Birthday! 🎉</h1>
+            </div>
+
+            <!-- Subtitle with emotional message -->
+            <p class="hero-subtitle">
+                May this year bring you joy, good health,<br>
+                and a heart full of peace and contentment.<br>
+                <span class="highlight">Wishing you all the best today and every day.</span>
+            </p>
+
+            <!-- Scroll indicator -->
+            <div class="scroll-indicator">
+                <div class="scroll-dot"></div>
+                <p>scroll to explore</p>
+            </div>
+        </div>
+
+        <!-- Shooting stars effect -->
+        <div id="shootingStarsContainer"></div>
+    </section>
+
+    <!-- ============================================
+         DIGITAL MEMORY LANE - TIMELINE
+         ============================================ -->
+    <section class="memory-lane" id="memoryLane">
+        <div class="section-header">
+            <h2 class="section-title">Celebrating You</h2>
+            <p class="section-subtitle">A celebration of your journey and beautiful moments</p>
+        </div>
+
+        <div class="timeline">
+            <!-- Memory Card 1 -->
+            <div class="memory-card" data-year="2018">
+                <div class="card-inner">
+                    <div class="card-front">
+                        <img src="./20251207_134637.jpg" alt="Celebration moment" class="card-image">
+                    </div>
+                    <div class="card-back">
+                        <h3>Moments That Matter</h3>
+                        <p>Every day is a gift. Here's to cherishing the moments that make life beautiful and meaningful.</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Memory Card 2 -->
+            <div class="memory-card" data-year="2019">
+                <div class="card-inner">
+                    <div class="card-front">
+                        <img src="./20251207_134743.jpg" alt="Happy moment" class="card-image">
+                    </div>
+                    <div class="card-back">
+                        <h3>Living Fully</h3>
+                        <p>May you continue to embrace life with enthusiasm, kindness, and an open heart.</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Memory Card 3 -->
+            <div class="memory-card" data-year="2020">
+                <div class="card-inner">
+                    <div class="card-front">
+                        <img src="./20251207_134854.jpg" alt="Joyful moment" class="card-image">
+                    </div>
+                    <div class="card-back">
+                        <h3>Finding Joy</h3>
+                        <p>In all things, may you find reasons to smile, laugh, and celebrate the good.</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Memory Card 4 -->
+            <div class="memory-card" data-year="2021">
+                <div class="card-inner">
+                    <div class="card-front">
+                        <img src="./20251207_134637.jpg" alt="Special moment" class="card-image">
+                    </div>
+                    <div class="card-back">
+                        <h3>Strength & Grace</h3>
+                        <p>May you face each challenge with courage and wisdom, growing stronger with every experience.</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Memory Card 5 -->
+            <div class="memory-card" data-year="2022">
+                <div class="card-inner">
+                    <div class="card-front">
+                        <img src="./20251207_134743.jpg" alt="Beautiful moment" class="card-image">
+                    </div>
+                    <div class="card-back">
+                        <h3>Lasting Connections</h3>
+                        <p>May your heart be surrounded by love, your mind at peace, and your spirit always free.</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Memory Card 6 -->
+            <div class="memory-card" data-year="2024">
+                <div class="card-inner">
+                    <div class="card-front">
+                        <img src="./20251207_134854.jpg" alt="Year moment" class="card-image">
+                    </div>
+                    <div class="card-back">
+                        <h3>Year of Blessings</h3>
+                        <p>Today we celebrate you and all the wonderful things ahead. Here's to health, happiness, and hope.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ============================================
+         HEARTFELT MESSAGE SECTION
+         ============================================ -->
+    <section class="heartfelt-message" id="heartfeltMessage">
+        <div class="message-background">
+            <div class="floating-particles"></div>
+        </div>
+
+        <div class="message-content" style="display: flex; align-items: center; gap: 40px; flex-wrap: wrap; justify-content: center;">
+            <div style="flex: 0 0 auto; width: 220px; height: 220px; border-radius: 20px; overflow: hidden; box-shadow: 0 10px 40px rgba(0,0,0,0.3); flex-shrink: 0;">
+                <img src="./20251207_134743.jpg" alt="Heartfelt moment" style="width: 100%; height: 100%; object-fit: cover;">
+            </div>
+            <div class="letter-style">
+                <h2 class="message-title">A Heartfelt Wish</h2>
+                <div class="message-text" id="typewriterText">
+                    <p>
+                        On this special day, we celebrate not just another year, but another opportunity 
+                        to live, grow, and embrace all the goodness life has to offer.
+                    </p>
+                    <p>
+                        May you find joy in the simple moments, strength in challenging times, 
+                        and always know that you deserve happiness and peace. Your presence in this world matters more than you know.
+                    </p>
+                    <p>
+                        May this year bring you:
+                        Health for your body, clarity for your mind, and peace for your soul. 
+                        May you achieve your dreams and create beautiful memories.
+                    </p>
+                    <p class="signed">
+                        — With warmest wishes and sincere blessings
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ============================================
+         OPEN WHEN LETTERS
+         ============================================ -->
+    <section class="open-when" id="openWhen">
+        <div class="section-header">
+            <h2 class="section-title">Messages For You</h2>
+            <p class="section-subtitle">Wishes and encouragement for life's moments</p>
+        </div>
+
+        <div class="envelope-grid">
+            <!-- Envelope 1 -->
+            <div class="envelope-card">
+                <div class="envelope-image" style="margin-bottom: 10px; border-radius: 10px; overflow: hidden; height: 120px;">
+                    <img src="./20251207_134637.jpg" alt="Strength moment" style="width: 100%; height: 100%; object-fit: cover;">
+                </div>
+                <div class="envelope">
+                    <div class="envelope-flap"></div>
+                    <div class="envelope-body">
+                        <p class="envelope-label">For moments of doubt</p>
+                        <div class="envelope-icon">💪</div>
+                    </div>
+                </div>
+                <div class="letter-content hidden">
+                    <h3>For You Today,</h3>
+                    <p>
+                        Remember that you are stronger and more capable than you believe. 
+                        Every challenge you overcome becomes proof of your strength. 
+                        Trust in yourself, take a deep breath, and move forward with confidence. You've got this. 💪
+                    </p>
+                </div>
+            </div>
+
+            <!-- Envelope 2 -->
+            <div class="envelope-card">
+                <div class="envelope-image" style="margin-bottom: 10px; border-radius: 10px; overflow: hidden; height: 120px;">
+                    <img src="./20251207_134743.jpg" alt="Peace moment" style="width: 100%; height: 100%; object-fit: cover;">
+                </div>
+                <div class="envelope">
+                    <div class="envelope-flap"></div>
+                    <div class="envelope-body">
+                        <p class="envelope-label">For stressful days</p>
+                        <div class="envelope-icon">🌸</div>
+                    </div>
+                </div>
+                <div class="letter-content hidden">
+                    <h3>Dear One,</h3>
+                    <p>
+                        On difficult days, remember that this too shall pass. Stress doesn't define your worth. 
+                        Be gentle with yourself, take time to rest, and know that it's okay to not have all the answers. 
+                        You are doing your best, and that is enough. 🌸
+                    </p>
+                </div>
+            </div>
+
+            <!-- Envelope 3 -->
+            <div class="envelope-card">
+                <div class="envelope-image" style="margin-bottom: 10px; border-radius: 10px; overflow: hidden; height: 120px;">
+                    <img src="./20251207_134854.jpg" alt="Hope moment" style="width: 100%; height: 100%; object-fit: cover;">
+                </div>
+                <div class="envelope">
+                    <div class="envelope-flap"></div>
+                    <div class="envelope-body">
+                        <p class="envelope-label">When you need hope</p>
+                        <div class="envelope-icon">✨</div>
+                    </div>
+                </div>
+                <div class="letter-content hidden">
+                    <h3>A Reminder,</h3>
+                    <p>
+                        Hope is always within reach. Every ending brings a new beginning. 
+                        Your potential is limitless, your kindness matters, and your dreams are worth pursuing. 
+                        Believe in yourself the way others believe in you. ✨
+                    </p>
+                </div>
+            </div>
+
+            <!-- Envelope 4 -->
+            <div class="envelope-card">
+                <div class="envelope-image" style="margin-bottom: 10px; border-radius: 10px; overflow: hidden; height: 120px;">
+                    <img src="./20251207_134637.jpg" alt="Celebration moment" style="width: 100%; height: 100%; object-fit: cover;">
+                </div>
+                <div class="envelope">
+                    <div class="envelope-flap"></div>
+                    <div class="envelope-body">
+                        <p class="envelope-label">For celebrating you</p>
+                        <div class="envelope-icon">🎉</div>
+                    </div>
+                </div>
+                <div class="letter-content hidden">
+                    <h3>Celebrate This,</h3>
+                    <p>
+                        You deserve all the happiness and success coming your way. 
+                        Your growth, your achievements, and your kind heart—they all matter. 
+                        Take time today to appreciate how far you've come. You are worthy of celebration. 🎉
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ============================================
+         REASONS BETTY IS AMAZING
+         ============================================ -->
+    <section class="reasons-section" id="reasonsSection">
+        <div class="section-header">
+            <h2 class="section-title">Why You're Amazing</h2>
+            <p class="section-subtitle">Click to discover random reasons</p>
+        </div>
+
+        <div class="reasons-container" style="display: flex; gap: 40px; align-items: center; flex-wrap: wrap; justify-content: center;">
+            <div style="flex: 1; min-width: 250px;">
+                <img src="./20251207_134743.jpg" alt="Special person" style="width: 100%; max-width: 300px; border-radius: 20px; box-shadow: 0 10px 40px rgba(0,0,0,0.3); object-fit: cover;">
+            </div>
+            <div style="flex: 1; min-width: 250px;">
+                <div class="reason-card" id="reasonCard">
+                    <div class="reason-content">
+                        <div class="reason-icon">⭐</div>
+                        <p class="reason-text">Click the card to discover more...</p>
+                    </div>
+                </div>
+                <button class="reason-button" id="reasonButton">Generate Reason ✨</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- ============================================
+         SCRAPBOOK SECTION
+         ============================================ -->
+    <section class="scrapbook" id="scrapbookSection">
+        <div class="section-header">
+            <h2 class="section-title">Beautiful Moments</h2>
+            <p class="section-subtitle">Cherishing the joy and light</p>
+        </div>
+
+        <div class="scrapbook-grid">
+            <!-- Polaroid 1 -->
+            <div class="polaroid">
+                <img src="./20251207_134637.jpg" alt="Joyful moment" class="polaroid-image">
+                <p class="polaroid-text">pure joy</p>
+            </div>
+
+            <!-- Polaroid 2 -->
+            <div class="polaroid">
+                <img src="./20251207_134743.jpg" alt="Radiant moment" class="polaroid-image">
+                <p class="polaroid-text">radiant beauty</p>
+            </div>
+
+            <!-- Polaroid 3 -->
+            <div class="polaroid">
+                <img src="./20251207_134854.jpg" alt="Precious moment" class="polaroid-image">
+                <p class="polaroid-text">precious moments</p>
+            </div>
+
+            <!-- Polaroid 4 -->
+            <div class="polaroid">
+                <img src="./20251207_134637.jpg" alt="Happy moment" class="polaroid-image">
+                <p class="polaroid-text">happiness blooms</p>
+            </div>
+
+            <!-- Polaroid 5 -->
+            <div class="polaroid">
+                <img src="./20251207_134743.jpg" alt="Smile moment" class="polaroid-image">
+                <p class="polaroid-text">your smile shines</p>
+            </div>
+
+            <!-- Polaroid 6 -->
+            <div class="polaroid">
+                <img src="./20251207_134854.jpg" alt="Glow moment" class="polaroid-image">
+                <p class="polaroid-text">inner glow</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- ============================================
+         COUNTDOWN SECTION
+         ============================================ -->
+    <section class="countdown-section" id="countdownSection">
+        <div class="section-header">
+            <h2 class="section-title">Today's Celebration</h2>
+            <p class="section-subtitle">Making this moment special</p>
+        </div>
+
+        <div class="countdown-timer">
+            <div class="timer-item">
+                <div class="timer-value" id="days">0</div>
+                <div class="timer-label">Days</div>
+            </div>
+            <div class="timer-item">
+                <div class="timer-value" id="hours">0</div>
+                <div class="timer-label">Hours</div>
+            </div>
+            <div class="timer-item">
+                <div class="timer-value" id="minutes">0</div>
+                <div class="timer-label">Minutes</div>
+            </div>
+            <div class="timer-item">
+                <div class="timer-value" id="seconds">0</div>
+                <div class="timer-label">Seconds</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ============================================
+         BIRTHDAY CAKE SECTION
+         ============================================ -->
+    <section class="cake-section" id="cakeSection">
+        <div class="cake-container">
+            <div class="cake">
+                <div class="cake-layer cake-layer-bottom"></div>
+                <div class="cake-layer cake-layer-middle"></div>
+                <div class="cake-layer cake-layer-top"></div>
+                
+                <!-- Candles -->
+                <div class="candle">
+                    <div class="candle-stick"></div>
+                    <div class="candle-flame">🔥</div>
+                </div>
+                <div class="candle candle-2">
+                    <div class="candle-stick"></div>
+                    <div class="candle-flame">🔥</div>
+                </div>
+                <div class="candle candle-3">
+                    <div class="candle-stick"></div>
+                    <div class="candle-flame">🔥</div>
+                </div>
+            </div>
+            <p class="cake-text">Make a wish for a wonderful year! 🎂</p>
+        </div>
+    </section>
+
+    <!-- ============================================
+         SURPRISE BUTTON SECTION
+         ============================================ -->
+    <section class="surprise-section" id="surpriseSection">
+        <div class="section-header">
+            <h2 class="section-title">One More Thing...</h2>
+            <p class="section-subtitle">A final wish for you</p>
+        </div>
+
+        <button class="surprise-button" id="surpriseButton">Reveal Wishes 💝</button>
+
+        <!-- Hidden surprise content -->
+        <div class="surprise-content hidden" id="surpriseContent">
+            <div class="confetti-container" id="confettiContainer"></div>
+            
+            <div class="surprise-message">
+                <div class="glowing-heart">
+                    <span class="heart-text">💝</span>
+                </div>
+                <h2 class="surprise-title">All The Best For You!</h2>
+                <p class="surprise-text">
+                    You've made it here—and what better way to celebrate than with heartfelt wishes 
+                    for a year filled with joy, good health, and endless possibilities.
+                </p>
+                <p class="surprise-text">
+                    May you find peace in the quiet moments, strength in the challenging ones, 
+                    and always remember that you deserve all the love and happiness this life can offer.
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <!-- ============================================
+         GUESTBOOK/COMMENTS SECTION
+         ============================================ -->
+    <section class="guestbook" id="guestbookSection">
+        <div class="section-header">
+            <h2 class="section-title">Birthday Blessings</h2>
+            <p class="section-subtitle">Warm wishes and kind thoughts</p>
+        </div>
+
+        <div class="guestbook-container">
+            <div class="message-box sample-message">
+                <div class="message-author">With Warm Regards</div>
+                <p class="message-text">
+                    "May this year bring you joy in abundance, health in all its forms, 
+                    and peace that settles deep in your heart. Happy Birthday! 🎉"
+                </p>
+            </div>
+
+            <div class="message-box sample-message">
+                <div class="message-author">With Kind Thoughts</div>
+                <p class="message-text">
+                    "Here's to another year of growth, adventure, and beautiful moments. 
+                    May you always find reasons to smile and celebrate the gift of life. 🌟"
+                </p>
+            </div>
+
+            <div class="message-box sample-message">
+                <div class="message-author">With Best Wishes</div>
+                <p class="message-text">
+                    "You deserve a year filled with love, laughter, and endless blessings. 
+                    May every day bring new reasons for joy and gratitude. 💕"
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <!-- ============================================
+         FINAL MESSAGE
+         ============================================ -->
+    <section class="final-message" id="finalMessage">
+        <div class="final-content">
+            <h2 class="final-title">With Love & Blessings</h2>
+            <p class="final-text">
+                As you celebrate today, remember that life is a precious gift. 
+                Each moment is an opportunity to choose joy, practice kindness, and create meaningful connections. 
+                <br><br>
+                <span class="highlight">May you always be surrounded by love, guided by peace, 
+                and inspired to live your most authentic life.</span>
+                <br><br>
+                Happy Birthday—Today and Every Day ❤️
+            </p>
+
+            <div class="closing-hearts">
+                <span class="heart-float">💗</span>
+                <span class="heart-float">💕</span>
+                <span class="heart-float">💖</span>
+            </div>
+        </div>
+    </section>
+
+    <!-- ============================================
+         FLOATING COMPLIMENTS
+         ============================================ -->
+    <div id="complimentContainer"></div>
+
+    <!-- ============================================
+         SCRIPTS
+         ============================================ -->
+    <script src="script.js"></script>
+</body>
+</html>
